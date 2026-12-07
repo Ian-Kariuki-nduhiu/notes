@@ -4,7 +4,7 @@
   "description": "simple backend using expres",
   "license": "MIT",
   "author": "ian_kariuki",
-  "type": "common.js",
+  "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
