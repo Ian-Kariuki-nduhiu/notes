@@ -1,6 +1,7 @@
 const express = require('express')
 
 const app = express()
+app.use(express.json())
 
 let notes = [
   {
@@ -38,6 +39,32 @@ app.get('/api/notes/:id', (request, response) => {
 
 app.get('/api/notes', (request, response) => {
   response.json(notes)
+})
+
+const generatedId = () => {
+  const maxId = notes.length > 0 ? Math.max(...notes.map(note => Number(note.id))) : 0
+  return String(maxId + 1)
+}
+
+app.post('/api/notes', (request, response) => {
+  const body = request.body
+
+  if (!body.content) {
+    return response.status(404).json({
+      error: "content missing"
+    })
+  }
+
+  const note = {
+    content: body.content,
+    important: body.important || false,
+    id: generatedId()
+  }
+
+  notes = notes.concat(note)
+
+  console.log(note)
+  response.json(note)
 })
 
 app.delete('/api/notes/:id', (request, response) => {
